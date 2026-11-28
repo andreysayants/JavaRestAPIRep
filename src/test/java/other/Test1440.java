@@ -36,6 +36,10 @@ public class Test1440 {
             }
             
         }
+        //коллекции, созданные через List.of(), Set.of() и Map.of(), 
+        // являются неизменяемыми (immutable) — добавить или удалить из них элементы 
+        // позже не получится (будет ошибка UnsupportedOperationException)
+        persons.add(new Person("asdf", 55));
     }
 
 
