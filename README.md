@@ -44,7 +44,7 @@ allure serve target/allure-results
 ### 2. Запуск в Docker
 Сборка и прогон тестов в изолированном контейнере через Docker Compose:
 ```bash
-docker-compose up --build
+docker-compose up
 ```
 
 ### 3. Запуск в Jenkins
