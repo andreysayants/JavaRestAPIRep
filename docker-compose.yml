@@ -3,9 +3,11 @@
 # build: . — указывает, что образ нужно собрать из Dockerfile в текущей папке (если он еще не собран или изменился).
 # image: java_api_tests — присваивает собранному образу знакомое имя java_api_tests.
 # container_name: java_runner_works — задает фиксированное понятное имя самому контейнеру, 
-#чтобы его было легко найти в Docker Desktop или в логах.
+# чтобы его было легко найти в Docker Desktop или в логах.
 # volumes: - .:/tests/ — заменяет длинный флаг --mount type=bind... Пробрасывает текущую папку 
-#с кодом внутрь /tests/ в контейнере, чтобы результаты тестов и отчеты Allure сразу сохранялись на диске.
+# с кодом внутрь /tests/ в контейнере, чтобы результаты тестов и отчеты Allure сразу сохранялись на диске.
+# environment: Docker Compose не хранит реальные пароли и адреса в самом конфигурационном файле, 
+# а берет их из скрытого файла .env в той же папке или из системных переменных ОС (или CI/CD системы, например Jenkins/GitLab)
 services:
   test_runner:
     build: .
@@ -13,3 +15,7 @@ services:
     container_name: java_runner_works
     volumes:
       - .:/tests/
+    environment:
+      - BASE_URL=${BASE_URL}
+      - USER_EMAIL=${USER_EMAIL}
+      - USER_PASSWORD=${USER_PASSWORD}

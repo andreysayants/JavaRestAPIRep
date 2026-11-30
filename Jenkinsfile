@@ -11,7 +11,22 @@ pipeline {
             choices: ['smoke', 'regress', 'all'],
             description: 'Выберите тег для запуска тестов'
         )
+        string(
+            name: 'BASE_URL',
+            defaultValue: 'https://playground.learnqa.ru/api/user/',
+            description: 'Базовый URL тестового стенда'
+        )
     }
+
+    environment {
+        BASE_URL = "${params.BASE_URL}"
+        // Загружаем учетные данные по ID
+        USER = credentials('learnqa-api-creds')
+        // Пробрасываем их в переменные, которые ждет наш Java-класс Config
+        USER_EMAIL = "${USER_USR}"
+        USER_PASSWORD = "${USER_PSW}"
+    }
+
 
     stages {
         stage('Run Tests') {
