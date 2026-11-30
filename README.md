@@ -38,7 +38,7 @@ mvn clean test -Dgroups=smoke
 ```
 Просмотр Allure-отчета локально:
 ```bash
-allure serve target/allure-results
+allure serve allure-results
 ```
 
 ### 2. Запуск в Docker
