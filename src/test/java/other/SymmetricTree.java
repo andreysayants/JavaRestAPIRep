@@ -23,18 +23,6 @@ public class SymmetricTree {
           this.right = right;
       }
   }
-    // 1. Создаем нижний уровень (листья)
-    TreeNode leftLeft = new TreeNode(3);
-    TreeNode leftRight = new TreeNode(4);
-    TreeNode rightLeft = new TreeNode(4);
-    TreeNode rightRight = new TreeNode(3);
-
-    // 2. Создаем средний уровень и привязываем к нему листья
-    TreeNode leftChild = new TreeNode(2, leftLeft, leftRight);
-    TreeNode rightChild = new TreeNode(2, rightLeft, rightRight);
-
-    // 3. Создаем корень и привязываем к нему средний уровень
-    TreeNode root = new TreeNode(1, leftChild, rightChild);
 
 //---------Решение через рекурсию----------------------------------------
     public boolean isSymmetricRecur(TreeNode root) {
@@ -93,9 +81,21 @@ public boolean isSymmetricIter(TreeNode root) {
 @Test 
 @DisplayName ("Симитричные деревья Symmetric Tree")
 public void testIsSymmetricTree(){
-    TreeNode treeNode = new TreeNode();
-    assertTrue(isSymmetricRecur(treeNode));
-    assertTrue(isSymmetricIter(treeNode));
+        // 1. Создаем нижний уровень (листья)
+    TreeNode leftLeft = new TreeNode(3);
+    TreeNode leftRight = new TreeNode(4);
+    TreeNode rightLeft = new TreeNode(4);
+    TreeNode rightRight = new TreeNode(3);
+
+    // 2. Создаем средний уровень и привязываем к нему листья
+    TreeNode leftChild = new TreeNode(2, leftLeft, leftRight);
+    TreeNode rightChild = new TreeNode(2, rightLeft, rightRight);
+
+    // 3. Создаем корень и привязываем к нему средний уровень
+    TreeNode root = new TreeNode(1, leftChild, rightChild);
+
+    assertTrue(isSymmetricRecur(root));
+    assertTrue(isSymmetricIter(root));
 }
 }
 
